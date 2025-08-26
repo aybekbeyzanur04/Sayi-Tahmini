@@ -1,4 +1,88 @@
 <!DOCTYPE html>
-<html>
-Merhaba
-</hmtl>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sayı Tahmin Oyunu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #e0f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 15px 0;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    #sonuc {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Sayı Tahmin Oyunu</h2>
+    <p>0 ile 20 arasında bir sayı tuttum. Tahmin et!</p>
+    <input type="number" id="tahmin" placeholder="Tahmininizi girin" min="0" max="20" />
+    <button onclick="kontrolEt()">Tahmin Et</button>
+    <div id="sonuc"></div>
+  </div>
+
+  <script>
+    // 0-20 arasında rastgele sayı seç
+    const tutulanSayi = Math.floor(Math.random() * 21);
+    //console.log('Tutulan sayı:', tutulanSayi); // istersen test için açabilirsin
+
+    function kontrolEt() {
+      const tahminInput = document.getElementById('tahmin');
+      const sonucDiv = document.getElementById('sonuc');
+      const tahmin = parseInt(tahminInput.value);
+
+      if (isNaN(tahmin) || tahmin < 0 || tahmin > 20) {
+        sonucDiv.textContent = 'Lütfen 0 ile 20 arasında geçerli bir sayı girin.';
+        sonucDiv.style.color = 'red';
+        return;
+      }
+
+      if (tahmin === tutulanSayi) {
+        sonucDiv.textContent = 'Bildiniz! 🎉';
+        sonucDiv.style.color = 'green';
+      } else {
+        sonucDiv.textContent = 'Bilemediniz, tekrar deneyin.';
+        sonucDiv.style.color = 'orange';
+      }
+
+      tahminInput.value = '';
+      tahminInput.focus();
+    }
+  </script>
+</body>
+</html>
